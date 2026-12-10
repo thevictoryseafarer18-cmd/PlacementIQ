@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';import {estimateOrb,percentDelta} from './logic';
+const profile={cgpa:7.4,internships:1,projects:3,backlogs:0,coding_score:72,communication_score:70,certifications:2,branch:'CS',gender:'Unknown',workex:'No',specialisation:'Finance'};
+describe('predictor helpers',()=>{it('keeps the live estimate bounded',()=>{expect(estimateOrb(profile)).toBeGreaterThanOrEqual(.12);expect(estimateOrb(profile)).toBeLessThanOrEqual(.9)});it('responds monotonically to CGPA',()=>{expect(estimateOrb({...profile,cgpa:8.4})).toBeGreaterThan(estimateOrb(profile))});it('formats signed deltas',()=>{expect(percentDelta(.045)).toBe('+5 pts');expect(percentDelta(-.12)).toBe('-12 pts')})});
